@@ -1,0 +1,16 @@
+ErrorDocument 404 /hms/404.php
+ErrorDocument 500 /hms/500.php
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# PHP Error Handling
+php_flag display_errors Off
+php_flag log_errors On
